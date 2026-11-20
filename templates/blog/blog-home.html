@@ -93,7 +93,7 @@
 								<div class="col-lg-3  col-md-3 meta-details">
 									<ul class="tags">
 										{%for cat in post.category.all%}
-										<li><a href="#"></a>{{cat}}</li>{%if not forloop.last %} ,{%endif%}									
+										<li><a href="{% url 'blog:category' cat_name=cat.name%}"></a>{{cat.name}}</li>{%if not forloop.last %} ,{%endif%}									
 										{%endfor%}
 										
 
