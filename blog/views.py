@@ -1,26 +1,29 @@
-from django.shortcuts import render,get_object_or_404,get_list_or_404
+from django.shortcuts import render, get_object_or_404, get_list_or_404
 from blog.models import Post
 from django.utils import timezone
 
 # Create your views here.
 
 
-def blog_home(request,cat_name=None):
-    posts=Post.objects.filter(status=True,published_date__lte=timezone.now())
-    if cat_name:
-        posts=posts.filter(category__name=cat_name)
-    context={'posts':posts}
-    return render(request,'blog/blog-home.html',context)
+def blog_home(request, **kwargs, ):
+    posts = Post.objects.filter(
+        status=True, published_date__lte=timezone.now())
+    if kwargs.get('cat_name') != None:
+        posts = posts.filter(category__name=kwargs['cat_name'])
+    if kwargs.get('author_username') != None:
+        posts = posts.filter(author__username=kwargs['author_username'])
+    context = {'posts': posts}
+    return render(request, 'blog/blog-home.html', context)
+
 
 def blog_single(request, pid):
     published_posts = Post.objects.filter(
-    status=True,
-    published_date__lte=timezone.now()
+        status=True,
+        published_date__lte=timezone.now()
     ).order_by('id')
     post = get_object_or_404(published_posts, id=pid)
     post.counted_views += 1
     post.save()
-
 
     posts = list(published_posts)
     index = posts.index(post)
@@ -35,8 +38,10 @@ def blog_single(request, pid):
     }
 
     return render(request, 'blog/blog-single.html', context)
-def blog_category(request,cat_name):
-    posts=Post.objects.filter(status=1)
-    posts=posts.filter(category__name=cat_name)
-    context={'post':posts}
-    return render(request,'blog/blog-home.html',context)
+
+
+def blog_category(request, cat_name):
+    posts = Post.objects.filter(status=1)
+    posts = posts.filter(category__name=cat_name)
+    context = {'post': posts}
+    return render(request, 'blog/blog-home.html', context)

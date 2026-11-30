@@ -7,5 +7,6 @@ urlpatterns = [
     path('', blog_home, name='blog'),
     path('<int:pid>/', blog_single, name='single'),
     path('category/<str:cat_name>/', blog_home, name='category'),
+    path('author/<str:author_username>', blog_home, name='author'),
     # path('post-<int:pid>/', test, name='test')
 ]
