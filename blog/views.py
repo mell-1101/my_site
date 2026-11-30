@@ -5,8 +5,10 @@ from django.utils import timezone
 # Create your views here.
 
 
-def blog_home(request):
+def blog_home(request,cat_name=None):
     posts=Post.objects.filter(status=True,published_date__lte=timezone.now())
+    if cat_name:
+        posts=posts.filter(category__name=cat_name)
     context={'posts':posts}
     return render(request,'blog/blog-home.html',context)
 
