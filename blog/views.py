@@ -45,3 +45,14 @@ def blog_category(request, cat_name):
     posts = posts.filter(category__name=cat_name)
     context = {'post': posts}
     return render(request, 'blog/blog-home.html', context)
+
+def blog_search(request):
+    posts = Post.objects.filter(status=1)
+    if request.method=='GET':
+        posts=posts.filter(content__contains=request.GET.get('s')) | posts.filter(title__contains=request.GET.get('s'))
+        
+
+
+    context = {'posts': posts}
+    return render(request, 'blog/blog-home.html', context)
+
