@@ -1,6 +1,7 @@
 from django import template
 from blog.models import Post
 from blog.models import Category
+from django.utils import timezone
 
 register = template.Library()
 
@@ -26,3 +27,7 @@ def postcategories():
     return{'categories':cat_dict}
 
 
+@register.inclusion_tag('blog/blog-last-posts.html')
+def last_posts():
+    posts=Post.objects.filter(status=1,published_date__lte=timezone.now()).order_by('-published_date')[:6]
+    return{'posts':posts}
