@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django_extensions',
     'django.contrib.sites',
     'django.contrib.sitemaps',
+    'robots'
 
 ]
 
@@ -57,7 +58,14 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'mysite.urls'
+
+# sites framework
 SITE_ID= 2
+
+#robots
+
+ROBOTS_USE_HOST=False
+ROBOTS_USE_SITEMAP=False
 
 TEMPLATES = [
     {
