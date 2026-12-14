@@ -36,6 +36,66 @@
     <link rel="stylesheet" href="{% static 'css/animate.min.css' %}" />
     <link rel="stylesheet" href="{% static 'css/owl.carousel.css' %}" />
     <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+
+<style>
+  .notification-container {
+    position: fixed;
+    top: 100px;
+    right: 25px;
+    z-index: 9999;
+    width: 320px;
+  }
+
+  .notification {
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    animation: notification-in .3s ease;
+    transition: opacity 0.5s ease;
+  }
+
+  .notification.success {
+    background: #28a745;
+  }
+
+  .notification.error {
+    background: #dc3545;
+  }
+
+  .notification.warning {
+    background: #ffc107;
+    color: #222;
+  }
+
+  .notification.info {
+    background: #17a2b8;
+  }
+
+  .notification-close {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  @keyframes notification-in {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+</style>
+
   </head>
   <body>
     <header id="header">
@@ -93,6 +153,21 @@
       </div>
     </header>
     <!-- #header -->
+
+{% if messages %}
+  <div class="notification-container">
+    {% for message in messages %}
+      <div class="notification {{ message.tags }}">
+        <span>{{ message }}</span>
+        <button type="button" class="notification-close"
+                onclick="this.parentElement.remove()">
+          &times;
+        </button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
     {% block content %} {% endblock %}
     <!-- start footer Area -->
     <footer class="footer-area section-gap">
@@ -207,5 +282,19 @@
       </div>
     </footer>
     <!-- End footer Area -->
+
+<script>
+  document.querySelectorAll('.notification').forEach(notification => {
+    setTimeout(() => {
+      notification.style.opacity = '0';
+      notification.style.transition = 'opacity 0.5s ease';
+
+      setTimeout(() => {
+        notification.remove();
+      }, 500);
+    }, 5000);
+  });
+</script>
+
   </body>
 </html>

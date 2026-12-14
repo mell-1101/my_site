@@ -13,10 +13,13 @@ def contact_view(request):
     if request.method=="POST":
         form=Contactform(request.POST)
         if form.is_valid():
-            form.save()
+            contact=form.save(commit=False)
+            contact.name='anonymous'
+            contact.save()
             messages.add_message(request,messages.SUCCESS,'your ticket was sumbited successfully !')
         else:
             messages.add_message(request,messages.ERROR,'your ticket was not sumbited , try again')
+
 
     form=Contactform()
     return render (request,"website/contact.html")
