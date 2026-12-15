@@ -38,13 +38,15 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'debug_toolbar',
+    'taggit',
     'website.apps.WebsiteConfig',
     'blog',
     'django.contrib.humanize',
     'django_extensions',
     'django.contrib.sites',
     'django.contrib.sitemaps',
-    'robots'
+    'robots',
+    
 
 ]
 
@@ -62,12 +64,12 @@ MIDDLEWARE = [
 ROOT_URLCONF = 'mysite.urls'
 
 # sites framework
-SITE_ID= 2
+SITE_ID = 2
 
-#robots
+# robots
 
-ROBOTS_USE_HOST=False
-ROBOTS_USE_SITEMAP=False
+ROBOTS_USE_HOST = False
+ROBOTS_USE_SITEMAP = False
 
 TEMPLATES = [
     {
@@ -156,5 +158,5 @@ MAILERS = {
 INTERNAL_IPS = [
 
     "127.0.0.1",
-    
+
 ]
