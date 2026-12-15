@@ -22,7 +22,9 @@ def contact_view(request):
 
 
     form=Contactform()
-    return render (request,"website/contact.html")
+    return render (request,"website/contact.html",{'form':form})
+        
+    
 
 def newsletter_view(request):
     if request.method=="POST":

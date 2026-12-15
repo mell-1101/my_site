@@ -1,5 +1,6 @@
 from django import forms
 from website.models import Contact,Newsletter
+from captcha.fields import CaptchaField
 class Nameform(forms.Form):
     name=forms.CharField(max_length=255)
     email=forms.EmailField()
@@ -8,9 +9,12 @@ class Nameform(forms.Form):
 
 
 class Contactform(forms.ModelForm):
+    captcha = CaptchaField()
+    
     class Meta:
         model=Contact
         fields='__all__'
+        
 
 class Newsletterform(forms.ModelForm):
     class Meta:
