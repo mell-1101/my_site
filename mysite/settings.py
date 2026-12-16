@@ -31,6 +31,8 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'multi_captcha_admin',
+    
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -72,6 +74,14 @@ SITE_ID = 2
 
 ROBOTS_USE_HOST = False
 ROBOTS_USE_SITEMAP = False
+
+#multi capthca  admin config
+MULTI_CAPTCHA_ADMIN = {
+    'engine': 'rec'
+    'aptcha',
+}
+
+
 
 TEMPLATES = [
     {
