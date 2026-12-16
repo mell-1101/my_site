@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, get_list_or_404
-from blog.models import Post
+from blog.models import Post,Comment
 from django.utils import timezone 
 from django.core.paginator import Paginator,PageNotAnInteger,EmptyPage
 
@@ -44,11 +44,12 @@ def blog_single(request, pid):
 
     previous_post = posts[index - 1] if index > 0 else None
     next_post = posts[index + 1] if index < len(posts) - 1 else None
-
+    comments=Comment.objects.filter(post=post.id,approved=True).order_by('-created_date')
     context = {
         'post': post,
         'previous_post': previous_post,
         'next_post': next_post,
+        'comments':comments,
     }
 
     return render(request, 'blog/blog-single.html', context)
