@@ -106,6 +106,7 @@
               <ul>
                 {% if request.user.is_authenticated %}
                 <a href="">logged in as {{request.user.username}}</a>
+                <a href="{% url 'accounts:log_out' %}">logout</a>
                 {%else%}
                 <li><a href="{%url 'accounts:login' %}">login</a></li>
 
