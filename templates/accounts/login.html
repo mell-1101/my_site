@@ -9,7 +9,160 @@
     <meta name="author" content="">
     <link rel="icon" href="/docs/4.0/assets/img/favicons/favicon.ico">
 
-    <title>login </title>
+    <title>Login</title>
+
+    <style>
+      body {
+          background: #f4f6f9;
+          font-family: Arial, sans-serif;
+          color: #343a40;
+      }
+
+      .form-signin {
+          width: 100%;
+          max-width: 400px;
+          padding: 40px 35px;
+          margin: 100px auto;
+          background: #ffffff;
+          border-radius: 12px;
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .form-signin img {
+          margin-bottom: 25px !important;
+      }
+
+      .form-signin h1 {
+          font-weight: 600;
+          color: #212529;
+          margin-bottom: 30px !important;
+      }
+
+      .form-signin p {
+          text-align: left;
+          margin-bottom: 20px;
+      }
+
+      .form-signin label {
+          display: block;
+          text-align: left;
+          font-weight: 600;
+          font-size: 14px;
+          margin-bottom: 7px;
+          color: #495057;
+      }
+
+      .form-signin input:not([type="checkbox"]) {
+          display: block;
+          width: 100%;
+          height: 45px;
+          padding: 10px 12px;
+          border: 1px solid #ced4da;
+          border-radius: 6px;
+          font-size: 15px;
+          box-sizing: border-box;
+          transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .form-signin input:focus {
+          outline: none;
+          border-color: #80bdff;
+          box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+      }
+
+      .form-signin .checkbox {
+          text-align: left;
+          font-size: 14px;
+          color: #6c757d;
+      }
+
+      .form-signin .checkbox label {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          font-weight: normal;
+          cursor: pointer;
+      }
+
+      .form-signin button {
+          height: 46px;
+          border-radius: 6px;
+          font-weight: 600;
+          font-size: 16px;
+          transition: background 0.2s, transform 0.2s;
+      }
+
+      .form-signin button:hover {
+          transform: translateY(-2px);
+      }
+
+      .notification {
+          position: fixed;
+          top: 100px;
+          right: 25px;
+          width: 320px;
+          padding: 15px 20px;
+          color: white;
+          border-radius: 8px;
+          z-index: 9999;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+          animation: slideIn 0.4s ease;
+      }
+
+      .notification.success {
+          background: #28a745;
+      }
+
+      .notification.error {
+          background: #dc3545;
+      }
+
+      .notification.warning {
+          background: #ffc107;
+      }
+
+      .notification.info {
+          background: #17a2b8;
+      }
+
+      @keyframes slideIn {
+          from {
+              transform: translateX(100%);
+              opacity: 0;
+          }
+          to {
+              transform: translateX(0);
+              opacity: 1;
+          }
+      }
+
+      @keyframes slideOut {
+          from {
+              transform: translateX(0);
+              opacity: 1;
+          }
+          to {
+              transform: translateX(120%);
+              opacity: 0;
+          }
+      }
+
+      @media (max-width: 480px) {
+          .form-signin {
+              max-width: 90%;
+              padding: 30px 22px;
+              margin: 60px auto;
+          }
+
+          .notification {
+              width: calc(100% - 40px);
+              right: 20px;
+          }
+      }
+    </style>
 
     <link rel="canonical" href="https://getbootstrap.com/docs/4.0/examples/sign-in/">
 
@@ -21,19 +174,46 @@
   </head>
 
   <body class="text-center">
-    
+
     <form class="form-signin" method="post" action="{% url 'accounts:login' %}">
       {% csrf_token %}
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="notification {{ message.tags }}">
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      {% endif %}
+
       <img class="mb-4" src="https://getbootstrap.com/docs/4.0/assets/brand/bootstrap-solid.svg" alt="" width="72" height="72">
+
       <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-        {{form.as_p}}
-      <div class="checkbox mb-3">
-        <label>
-          <input type="checkbox" value="remember-me"> Remember me
-        </label>
-      </div>
-      <button class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>
-      
+
+      {{ form.as_p }}
+
+     
+
+      <button class="btn btn-lg btn-primary btn-block" type="submit">Login</button>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const notifications = document.querySelectorAll('.notification');
+
+            notifications.forEach(function (notification) {
+                setTimeout(function () {
+                    notification.style.animation = 'slideOut 0.4s ease forwards';
+
+                    setTimeout(function () {
+                        notification.remove();
+                    }, 400);
+
+                }, 5000);
+            });
+        });
+      </script>
+
     </form>
   </body>
 </html>
+```
